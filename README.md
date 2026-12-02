@@ -6,8 +6,6 @@ A full-stack e-commerce application deployed on AWS, demonstrating multi-tier cl
 
 ![ShopSphere homepage](screenshots/homepage.png)
 
-**Live application:** https://shop.shaikmisbahur.in
-
 ## Architecture
 
 ![ShopSphere AWS architecture](architecture/architecture.png)
