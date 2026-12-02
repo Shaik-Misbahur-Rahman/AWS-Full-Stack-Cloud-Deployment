@@ -1,0 +1,25 @@
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Runtime and local state
+*.log
+*.sqlite3
+.DS_Store
+Thumbs.db
+
+# Terraform state and local files
+*.tfstate
+*.tfstate.*
+.terraform/
+terraform.tfvars
+*.tfplan
