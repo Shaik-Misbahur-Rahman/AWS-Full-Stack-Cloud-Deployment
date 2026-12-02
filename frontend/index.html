@@ -1,0 +1,647 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopSphere — Discover More</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --dark:#142238;
+ --orange:#ed9850;
+ --cream:#faf8f4;
+ --muted:#777f8c;
+ --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark)}
+button,input{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+.announcement{background:var(--dark);color:#fff;text-align:center;padding:10px;font-size:11px;letter-spacing:1.4px}
+.navbar{height:82px;background:white;display:flex;align-items:center;justify-content:space-between;padding:0 7%;gap:25px;position:sticky;top:0;z-index:20;border-bottom:1px solid #eee}
+.logo{font-size:27px;font-weight:800;letter-spacing:-1.5px}
+.logo span{color:var(--orange)}
+.navlinks{display:flex;gap:30px;font-size:13px;font-weight:600}
+.navlinks a:hover{color:var(--orange)}
+.nav-actions{display:flex;align-items:center;gap:18px}
+.search-box{display:flex;align-items:center;background:#f5f5f5;padding:10px 13px;border-radius:7px;gap:8px}
+.search-box input{border:0;background:transparent;outline:0;width:145px;font-size:12px}
+.icon-btn{border:0;background:none;font-size:21px;position:relative}
+.cart-count{position:absolute;top:-7px;right:-9px;background:var(--orange);color:white;border-radius:50%;font-size:10px;padding:3px 6px}
+
+.auth-actions{display:flex;align-items:center;gap:8px}
+.auth-btn{border:1px solid var(--dark);background:white;color:var(--dark);padding:9px 12px;border-radius:4px;font-size:11px;font-weight:700}
+.auth-btn.primary{background:var(--dark);color:white}
+.auth-btn:hover{background:var(--orange);border-color:var(--orange);color:var(--dark)}
+#customerGreeting{font-size:11px;font-weight:700;white-space:nowrap}
+
+.hero{min-height:510px;background:var(--dark);display:grid;grid-template-columns:1fr 1fr;overflow:hidden;color:white}
+.hero-content{padding:90px 10% 80px 14%;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{color:var(--orange);font-size:11px;font-weight:700;letter-spacing:3px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(40px,5vw,65px);line-height:1.12;margin:22px 0}
+.hero h1 span{color:var(--orange)}
+.hero p{color:#c5cfdb;line-height:1.8;font-size:14px;max-width:410px}
+.primary-btn{background:var(--orange);color:#17263b;border:0;padding:15px 25px;font-size:12px;font-weight:800;border-radius:4px;width:max-content;margin-top:28px;transition:.2s}
+.primary-btn:hover{background:#ffc17e;transform:translateY(-2px)}
+.hero-image{background:linear-gradient(90deg,#14223822,#14223800),url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85');background-size:cover;background-position:center}
+
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);background:white;padding:27px 7%;gap:20px;border-bottom:1px solid #eee}
+.benefit{display:flex;align-items:center;justify-content:center;gap:12px}
+.benefit-icon{font-size:23px}
+.benefit strong{font-size:12px;display:block}
+.benefit small{font-size:10px;color:var(--muted)}
+.section{padding:75px 8%}
+.section-heading{text-align:center;margin-bottom:35px}
+.section-heading .eyebrow{margin-bottom:12px}
+.section-heading h2{font-family:'Playfair Display',serif;font-size:38px}
+.section-heading p{color:var(--muted);font-size:13px;margin-top:10px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.category-card{position:relative;height:270px;overflow:hidden;border-radius:5px;background:#ddd}
+.category-card img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.category-card:hover img{transform:scale(1.07)}
+.category-card:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,#0009)}
+.category-info{position:absolute;bottom:25px;left:25px;color:white;z-index:2}
+.category-info h3{font-family:'Playfair Display',serif;font-size:26px}
+.category-info span{font-size:11px;margin-top:6px;display:block}
+
+.products-section{background:white}
+.product-toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:28px}
+.filters{display:flex;gap:9px;flex-wrap:wrap}
+.filter-btn{border:1px solid #ddd;background:white;padding:10px 17px;border-radius:30px;font-size:11px}
+.filter-btn.active,.filter-btn:hover{background:var(--dark);color:white;border-color:var(--dark)}
+.sort-select{border:1px solid #ddd;background:white;padding:10px;border-radius:5px;font-size:12px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:23px}
+.product-card{min-width:0;position:relative}
+.product-image{height:260px;overflow:hidden;background:#f3f1ed;position:relative;border-radius:4px}
+.product-image img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.product-card:hover .product-image img{transform:scale(1.06)}
+.product-tag{position:absolute;top:12px;left:12px;background:white;padding:6px 10px;font-size:9px;font-weight:700}
+.product-details{padding:15px 2px}
+.product-category{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px}
+.product-details h3{font-size:14px;margin:8px 0}
+.product-desc{font-size:11px;color:var(--muted);line-height:1.5}
+.product-price{font-size:17px;font-weight:800;margin-top:12px}
+.product-stock{font-size:10px;color:#27834e;margin:6px 0 12px}
+.add-btn{width:100%;background:var(--dark);color:white;border:0;padding:12px;border-radius:3px;font-size:11px;font-weight:700}
+.add-btn:hover{background:var(--orange);color:var(--dark)}
+.add-btn:disabled{opacity:.5;cursor:not-allowed}
+.status{text-align:center;color:var(--muted);font-size:12px;margin-bottom:22px}
+
+.promo{margin:0 8% 75px;background:#eee9e0;display:grid;grid-template-columns:1fr 1fr;min-height:280px}
+.promo-content{padding:45px;display:flex;flex-direction:column;justify-content:center}
+.promo h2{font-family:'Playfair Display',serif;font-size:35px;margin:15px 0}
+.promo p{font-size:12px;color:#6e747c;line-height:1.7}
+.promo img{width:100%;height:100%;object-fit:cover;min-height:280px}
+.newsletter{background:var(--dark);color:white;text-align:center;padding:65px 20px}
+.newsletter h2{font-family:'Playfair Display',serif;font-size:34px}
+.newsletter p{color:#c5cfdb;font-size:12px;margin:12px}
+.newsletter-form{display:flex;max-width:420px;margin:25px auto 0}
+.newsletter-form input{flex:1;min-width:0;padding:14px;border:0;outline:0}
+.newsletter-form button{background:var(--orange);border:0;padding:14px 20px;font-weight:700}
+
+footer{background:#0d192a;color:#c3cad4;padding:55px 8% 25px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:35px}
+footer .logo{color:white}
+footer p{font-size:11px;line-height:1.8;margin-top:15px;max-width:300px}
+footer h4{color:white;font-size:12px;margin-bottom:17px}
+footer a{display:block;font-size:11px;margin:12px 0;color:#c3cad4}
+.copyright{border-top:1px solid #344052;margin-top:40px;padding-top:20px;font-size:10px;text-align:center}
+
+.drawer-overlay{position:fixed;inset:0;background:#0008;z-index:40;opacity:0;pointer-events:none;transition:.25s}
+.drawer-overlay.open{opacity:1;pointer-events:auto}
+.cart-drawer{position:fixed;right:-450px;top:0;width:min(420px,100%);height:100vh;background:white;z-index:41;padding:25px;transition:.3s;display:flex;flex-direction:column}
+.cart-drawer.open{right:0}
+.drawer-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid #eee}
+.drawer-header h2{font-family:'Playfair Display',serif}
+.close-btn{border:0;background:none;font-size:25px}
+.cart-items{overflow:auto;flex:1}
+.cart-item{display:flex;gap:15px;padding:18px 0;border-bottom:1px solid #eee}
+.cart-item img{width:75px;height:85px;object-fit:cover}
+.cart-item h4{font-size:12px;margin-bottom:7px}
+.cart-item p{font-size:12px;font-weight:700}
+.quantity{display:flex;align-items:center;gap:12px;margin-top:9px}
+.quantity button{border:1px solid #ddd;background:white;width:25px;height:25px}
+.remove-btn{border:0;background:none;color:#b33;font-size:10px;margin-top:8px}
+.cart-total{padding-top:18px;border-top:1px solid #ddd}
+.cart-total div{display:flex;justify-content:space-between;font-weight:800}
+.cart-total button{width:100%;margin-top:18px;padding:15px;background:var(--dark);color:white;border:0;font-weight:700}
+.empty-cart{text-align:center;padding:50px 10px;color:var(--muted);font-size:13px}
+
+/* LOGIN AND REGISTER */
+.auth-overlay{position:fixed;inset:0;background:#0d192acc;z-index:60;display:none;align-items:center;justify-content:center;padding:18px}
+.auth-overlay.open{display:flex}
+.auth-modal{width:min(430px,100%);background:white;border-radius:10px;padding:28px;position:relative;box-shadow:0 20px 70px #0005}
+.auth-close{position:absolute;right:16px;top:12px;border:0;background:none;font-size:26px;color:var(--dark)}
+.auth-modal h2{font-family:'Playfair Display',serif;font-size:28px;margin:8px 0}
+.auth-modal p{font-size:12px;color:var(--muted);margin-bottom:16px}
+.auth-modal input{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:5px;outline-color:var(--orange)}
+.auth-submit{width:100%;padding:13px;margin-top:12px;border:0;background:var(--dark);color:white;font-size:12px;font-weight:700;border-radius:4px}
+.auth-switch{text-align:center;margin-top:17px!important;margin-bottom:0!important}
+.auth-switch button{border:0;background:none;color:#b76b2d;font-weight:700}
+#authMessage{min-height:18px;margin-top:12px;margin-bottom:0;text-align:center}
+
+@media(max-width:900px){
+ .navbar{padding:0 4%}
+ .navlinks{gap:13px}
+ .search-box{display:none}
+ .products{grid-template-columns:repeat(2,1fr)}
+ .product-image{height:230px}
+ .benefits{grid-template-columns:repeat(2,1fr)}
+ .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ .navbar{height:68px}
+ .logo{font-size:22px}
+ .navlinks{display:none}
+ .nav-actions{gap:7px}
+ .auth-actions{gap:5px}
+ .auth-btn{padding:8px;font-size:10px}
+ #customerGreeting{display:none}
+ .hero{grid-template-columns:1fr}
+ .hero-content{padding:65px 8%}
+ .hero-image{height:230px}
+ .benefits{padding:25px 5%;gap:20px}
+ .benefit{justify-content:flex-start}
+ .section{padding:55px 6%}
+ .section-heading h2{font-size:30px}
+ .categories{grid-template-columns:1fr}
+ .category-card{height:220px}
+ .products{gap:12px}
+ .product-image{height:180px}
+ .product-details h3{font-size:12px}
+ .promo{margin:0 6% 50px;grid-template-columns:1fr}
+ .promo img{height:200px}
+ .footer-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+ FREE SHIPPING ON ORDERS ABOVE ₹2,999 &nbsp; · &nbsp; DISCOVER SOMETHING NEW
+</div>
+
+<header class="navbar">
+ <a href="#" class="logo">Shop<span>Sphere.</span></a>
+ <nav class="navlinks">
+  <a href="#">Home</a>
+  <a href="#categories">Categories</a>
+  <a href="#products">Shop</a>
+  <a href="#about">Our Story</a>
+ </nav>
+
+ <div class="nav-actions">
+  <div class="auth-actions" id="authActions">
+   <button class="auth-btn" id="openLogin" type="button">LOGIN</button>
+   <button class="auth-btn primary" id="openRegister" type="button">REGISTER</button>
+  </div>
+  <span id="customerGreeting" hidden></span>
+  <button class="auth-btn" id="logoutBtn" type="button" hidden>LOGOUT</button>
+  <label class="search-box">
+   🔍 <input id="search" placeholder="Search products..." oninput="renderProducts()">
+  </label>
+  <button class="icon-btn" onclick="openCart()" aria-label="Open shopping cart">
+   🛍️ <span class="cart-count" id="cartCount">0</span>
+  </button>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="hero-content">
+  <span class="eyebrow">THE NEW WAY TO SHOP</span>
+  <h1>Find Your Next <span>Favourite.</span></h1>
+  <p>Thoughtfully selected products for everyday living. Explore the collection and discover something worth loving.</p>
+  <button class="primary-btn" onclick="document.getElementById('products').scrollIntoView()">EXPLORE COLLECTION &nbsp; →</button>
+ </div>
+ <div class="hero-image"></div>
+</section>
+
+<section class="benefits">
+ <div class="benefit"><span class="benefit-icon">🚚</span><div><strong>Fast Delivery</strong><small>Delivered to your door</small></div></div>
+ <div class="benefit"><span class="benefit-icon">↩️</span><div><strong>Easy Returns</strong><small>Simple return experience</small></div></div>
+ <div class="benefit"><span class="benefit-icon">🔒</span><div><strong>Secure Shopping</strong><small>Safe shopping experience</small></div></div>
+ <div class="benefit"><span class="benefit-icon">💬</span><div><strong>Customer Support</strong><small>Here when you need us</small></div></div>
+</section>
+
+<section class="section" id="categories">
+ <div class="section-heading">
+  <div class="eyebrow">EXPLORE OUR WORLD</div>
+  <h2>Shop by Category</h2>
+  <p>Find the things that make everyday better.</p>
+ </div>
+ <div class="categories">
+  <a href="#products" class="category-card" onclick="selectCategory('Electronics')">
+   <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=900&q=85" alt="Electronics">
+   <div class="category-info"><h3>Electronics</h3><span>DISCOVER MORE →</span></div>
+  </a>
+  <a href="#products" class="category-card" onclick="selectCategory('Fashion')">
+   <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=900&q=85" alt="Fashion">
+   <div class="category-info"><h3>Fashion</h3><span>DISCOVER MORE →</span></div>
+  </a>
+  <a href="#products" class="category-card" onclick="selectCategory('Accessories')">
+   <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85" alt="Accessories">
+   <div class="category-info"><h3>Accessories</h3><span>DISCOVER MORE →</span></div>
+  </a>
+ </div>
+</section>
+
+<section class="section products-section" id="products">
+ <div class="section-heading">
+  <div class="eyebrow">OUR SELECTION</div>
+  <h2>Featured Products</h2>
+  <p>Good design. Great everyday essentials.</p>
+ </div>
+ <div class="product-toolbar">
+  <div class="filters" id="filters"></div>
+  <select class="sort-select" id="sort" onchange="renderProducts()">
+   <option value="default">Sort: Featured</option>
+   <option value="low">Price: Low to High</option>
+   <option value="high">Price: High to Low</option>
+  </select>
+ </div>
+ <p class="status" id="status">Connecting to ShopSphere...</p>
+ <div class="products" id="productGrid"></div>
+</section>
+
+<section class="promo">
+ <div class="promo-content">
+  <div class="eyebrow">MADE FOR EVERYDAY</div>
+  <h2>Little things.<br>Better living.</h2>
+  <p>Explore pieces that bring style, convenience and personality into your everyday routine.</p>
+  <button class="primary-btn" onclick="document.getElementById('products').scrollIntoView()">SHOP THE COLLECTION →</button>
+ </div>
+ <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=85" alt="ShopSphere collection">
+</section>
+
+<section class="newsletter">
+ <h2>Stay in the loop.</h2>
+ <p>Discover new arrivals, special collections and updates.</p>
+ <form class="newsletter-form" onsubmit="event.preventDefault();alert('Thanks for your interest!')">
+  <input type="email" placeholder="Your email address" required>
+  <button type="submit">SUBSCRIBE</button>
+ </form>
+</section>
+
+<footer id="about">
+ <div class="footer-grid">
+  <div>
+   <div class="logo">Shop<span style="color:#ed9850">Sphere.</span></div>
+   <p>A smarter way to discover everyday essentials. Thoughtfully selected products, made for modern living.</p>
+  </div>
+  <div>
+   <h4>EXPLORE</h4>
+   <a href="#products">All Products</a>
+   <a href="#categories">Categories</a>
+   <a href="#">New Arrivals</a>
+  </div>
+  <div>
+   <h4>HELP</h4>
+   <a href="#">Contact Us</a>
+   <a href="#">Shipping</a>
+   <a href="#">Returns</a>
+  </div>
+  <div>
+   <h4>FOLLOW</h4>
+   <a href="#">Instagram</a>
+   <a href="#">LinkedIn</a>
+   <a href="#">About ShopSphere</a>
+  </div>
+ </div>
+ <div class="copyright">© 2026 ShopSphere. Built with AWS Cloud Infrastructure.</div>
+</footer>
+
+<!-- LOGIN / REGISTER MODAL -->
+<div class="auth-overlay" id="authOverlay" aria-hidden="true">
+ <section class="auth-modal" role="dialog" aria-modal="true">
+  <button class="auth-close" id="closeAuth" type="button">×</button>
+  <div class="eyebrow">WELCOME TO SHOPSPHERE</div>
+  <h2 id="authTitle">Welcome back</h2>
+  <p id="authSubtitle">Sign in to continue shopping.</p>
+
+  <form id="homeRegisterForm" hidden>
+   <input id="homeRegName" type="text" placeholder="Full name" autocomplete="name" required>
+   <input id="homeRegEmail" type="email" placeholder="Email address" autocomplete="email" required>
+   <input id="homeRegPassword" type="password" placeholder="Password (minimum 8 characters)" minlength="8" autocomplete="new-password" required>
+   <button class="auth-submit" type="submit">CREATE ACCOUNT</button>
+   <p class="auth-switch">Already have an account? <button type="button" id="switchToLogin">Login</button></p>
+  </form>
+
+  <form id="homeLoginForm">
+   <input id="homeLoginEmail" type="email" placeholder="Email address" autocomplete="email" required>
+   <input id="homeLoginPassword" type="password" placeholder="Password" autocomplete="current-password" required>
+   <button class="auth-submit" type="submit">LOGIN</button>
+   <p class="auth-switch">New to ShopSphere? <button type="button" id="switchToRegister">Create account</button></p>
+  </form>
+  <p id="authMessage" role="status"></p>
+ </section>
+</div>
+
+<div class="drawer-overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="cart-drawer" id="cartDrawer">
+ <div class="drawer-header">
+  <h2>Your Shopping Bag</h2>
+  <button class="close-btn" onclick="closeCart()">×</button>
+ </div>
+ <div class="cart-items" id="cartItems"></div>
+ <div class="cart-total">
+  <div><span>Subtotal</span><span id="cartTotal">₹0</span></div>
+  <button onclick="alert('Checkout integration is our next development step!')">CONTINUE TO CHECKOUT →</button>
+ </div>
+</aside>
+
+<script>
+const imageMap = {
+ headphones:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=85",
+ watch:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=85",
+ shoes:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85",
+ backpack:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=85"
+};
+
+const fallbackProducts = [
+ {id:1,name:"Wireless Headphones",category:"Electronics",price:2499,stock:25,image:imageMap.headphones,description:"Premium wireless headphones with clear sound."},
+ {id:2,name:"Smart Watch",category:"Electronics",price:3999,stock:18,image:imageMap.watch,description:"Modern smartwatch with fitness tracking."},
+ {id:3,name:"Running Shoes",category:"Fashion",price:1999,stock:30,image:imageMap.shoes,description:"Comfortable everyday running shoes."},
+ {id:4,name:"Backpack",category:"Accessories",price:1499,stock:15,image:imageMap.backpack,description:"Stylish backpack for everyday use."}
+];
+
+let products=fallbackProducts;
+let activeCategory="All";
+let cart=JSON.parse(localStorage.getItem("shopsphere-cart")||"[]");
+
+function imageFor(product){
+ const name=(product.name||"").toLowerCase();
+ if(name.includes("headphone"))return imageMap.headphones;
+ if(name.includes("watch"))return imageMap.watch;
+ if(name.includes("shoe"))return imageMap.shoes;
+ if(name.includes("bag")||name.includes("backpack"))return imageMap.backpack;
+ return product.image||"https://placehold.co/600x400?text=ShopSphere";
+}
+function money(value){return "₹"+Number(value).toLocaleString("en-IN");}
+function updateCart(){
+ document.getElementById("cartCount").textContent=cart.reduce((sum,item)=>sum+item.quantity,0);
+ localStorage.setItem("shopsphere-cart",JSON.stringify(cart));
+ renderCart();
+}
+function openCart(){
+ document.getElementById("cartDrawer").classList.add("open");
+ document.getElementById("overlay").classList.add("open");
+}
+function closeCart(){
+ document.getElementById("cartDrawer").classList.remove("open");
+ document.getElementById("overlay").classList.remove("open");
+}
+function renderCart(){
+ const container=document.getElementById("cartItems");
+ if(!cart.length){
+  container.innerHTML='<div class="empty-cart">🛍️<br><br>Your shopping bag is empty.<br>Discover something you love.</div>';
+ }else{
+  container.innerHTML=cart.map(item=>`
+   <div class="cart-item">
+    <img src="${imageFor(item)}" alt="">
+    <div style="flex:1">
+     <h4>${item.name}</h4>
+     <p>${money(item.price)}</p>
+     <div class="quantity">
+      <button onclick="changeQty(${item.id},-1)">−</button>
+      <span>${item.quantity}</span>
+      <button onclick="changeQty(${item.id},1)">+</button>
+     </div>
+     <button class="remove-btn" onclick="removeItem(${item.id})">REMOVE</button>
+    </div>
+   </div>`).join("");
+ }
+ const total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
+ document.getElementById("cartTotal").textContent=money(total);
+}
+function addToCart(id){
+ const product=products.find(p=>p.id===id);
+ if(!product||product.stock<=0)return;
+ const existing=cart.find(item=>item.id===id);
+ if(existing){
+  if(existing.quantity>=product.stock){alert("Available stock limit reached.");return;}
+  existing.quantity++;
+ }else{
+  cart.push({id:product.id,name:product.name,price:Number(product.price),quantity:1});
+ }
+ updateCart();
+ openCart();
+}
+function changeQty(id,amount){
+ const item=cart.find(x=>x.id===id);
+ if(!item)return;
+ const product=products.find(p=>p.id===id);
+ const max=product?product.stock:99;
+ item.quantity+=amount;
+ if(item.quantity>max)item.quantity=max;
+ if(item.quantity<=0)cart=cart.filter(x=>x.id!==id);
+ updateCart();
+}
+function removeItem(id){
+ cart=cart.filter(item=>item.id!==id);
+ updateCart();
+}
+function selectCategory(category){
+ activeCategory=category;
+ renderFilters();
+ renderProducts();
+}
+function renderFilters(){
+ const categories=["All",...new Set(products.map(p=>p.category))];
+ document.getElementById("filters").innerHTML=categories.map(c=>
+  `<button class="filter-btn ${c===activeCategory?'active':''}" onclick="selectCategory('${c}')">${c}</button>`
+ ).join("");
+}
+function renderProducts(){
+ const search=document.getElementById("search").value.toLowerCase();
+ const sort=document.getElementById("sort").value;
+ let filtered=products.filter(p=>
+  (activeCategory==="All"||p.category===activeCategory)&&
+  (p.name||"").toLowerCase().includes(search)
+ );
+ if(sort==="low")filtered.sort((a,b)=>a.price-b.price);
+ if(sort==="high")filtered.sort((a,b)=>b.price-a.price);
+
+ document.getElementById("productGrid").innerHTML=filtered.length?
+ filtered.map(p=>`
+  <article class="product-card">
+   <div class="product-image">
+    <img src="${imageFor(p)}" alt="${p.name}" onerror="this.src='https://placehold.co/600x400?text=Product'">
+    <span class="product-tag">${p.stock>0?"AVAILABLE":"SOLD OUT"}</span>
+   </div>
+   <div class="product-details">
+    <div class="product-category">${p.category}</div>
+    <h3>${p.name}</h3>
+    <p class="product-desc">${p.description||"Discover this everyday essential."}</p>
+    <div class="product-price">${money(p.price)}</div>
+    <div class="product-stock">${p.stock} items available</div>
+    <button class="add-btn" ${p.stock<=0?"disabled":""} onclick="addToCart(${p.id})">ADD TO BAG +</button>
+   </div>
+  </article>`).join(""):'<p>No products found. Try another search.</p>';
+}
+async function loadProducts(){
+ try{
+  const response=await fetch("/api/products");
+  if(!response.ok)throw new Error("API unavailable");
+  const data=await response.json();
+  if(!Array.isArray(data))throw new Error("Invalid product response");
+  products=data;
+  document.getElementById("status").textContent="Showing live products from your ShopSphere database";
+ }catch(error){
+  products=fallbackProducts;
+  document.getElementById("status").textContent="Demo products shown — live API currently unavailable";
+ }
+ renderFilters();
+ renderProducts();
+}
+
+/* CUSTOMER AUTHENTICATION */
+const authOverlay=document.getElementById("authOverlay");
+const homeLoginForm=document.getElementById("homeLoginForm");
+const homeRegisterForm=document.getElementById("homeRegisterForm");
+const authMessage=document.getElementById("authMessage");
+
+function setAuthMessage(message,success=false){
+ authMessage.textContent=message;
+ authMessage.style.color=success?"#27834e":"#b33";
+}
+function openAuth(mode="login"){
+ authOverlay.classList.add("open");
+ authOverlay.setAttribute("aria-hidden","false");
+ showAuthMode(mode);
+}
+function closeAuth(){
+ authOverlay.classList.remove("open");
+ authOverlay.setAttribute("aria-hidden","true");
+}
+function showAuthMode(mode){
+ const registering=mode==="register";
+ homeRegisterForm.hidden=!registering;
+ homeLoginForm.hidden=registering;
+ document.getElementById("authTitle").textContent=registering?"Create your account":"Welcome back";
+ document.getElementById("authSubtitle").textContent=registering?"Join ShopSphere and discover something new.":"Sign in to continue shopping.";
+ setAuthMessage("");
+}
+function renderCustomer(customer){
+ const actions=document.getElementById("authActions");
+ const greeting=document.getElementById("customerGreeting");
+ const logout=document.getElementById("logoutBtn");
+ if(customer){
+  actions.hidden=true;
+  greeting.hidden=false;
+  greeting.textContent="Hi, "+(customer.name||"Customer");
+  logout.hidden=false;
+ }else{
+  actions.hidden=false;
+  greeting.hidden=true;
+  logout.hidden=true;
+  greeting.textContent="";
+ }
+}
+async function checkCustomerSession(){
+ try{
+  const response=await fetch("/api/me",{credentials:"same-origin"});
+  if(!response.ok){renderCustomer(null);return;}
+  const data=await response.json();
+  renderCustomer(data.customer||data);
+ }catch(error){
+  renderCustomer(null);
+  console.error("Session check failed:",error);
+ }
+}
+
+document.getElementById("openLogin").addEventListener("click",()=>openAuth("login"));
+document.getElementById("openRegister").addEventListener("click",()=>openAuth("register"));
+document.getElementById("closeAuth").addEventListener("click",closeAuth);
+document.getElementById("switchToLogin").addEventListener("click",()=>showAuthMode("login"));
+document.getElementById("switchToRegister").addEventListener("click",()=>showAuthMode("register"));
+authOverlay.addEventListener("click",event=>{if(event.target===authOverlay)closeAuth();});
+
+homeRegisterForm.addEventListener("submit",async event=>{
+ event.preventDefault();
+ const button=homeRegisterForm.querySelector('button[type="submit"]');
+ button.disabled=true;
+ try{
+  const response=await fetch("/api/customers",{
+   method:"POST",
+   credentials:"same-origin",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    name:document.getElementById("homeRegName").value.trim(),
+    email:document.getElementById("homeRegEmail").value.trim(),
+    password:document.getElementById("homeRegPassword").value
+   })
+  });
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.message||"Registration failed");
+  const email=document.getElementById("homeRegEmail").value.trim();
+  showAuthMode("login");
+  document.getElementById("homeLoginEmail").value=email;
+  setAuthMessage("Account created. Please log in.",true);
+ }catch(error){
+  setAuthMessage(error.message);
+ }finally{
+  button.disabled=false;
+ }
+});
+
+homeLoginForm.addEventListener("submit",async event=>{
+ event.preventDefault();
+ const button=homeLoginForm.querySelector('button[type="submit"]');
+ button.disabled=true;
+ try{
+  const response=await fetch("/api/login",{
+   method:"POST",
+   credentials:"same-origin",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    email:document.getElementById("homeLoginEmail").value.trim(),
+    password:document.getElementById("homeLoginPassword").value
+   })
+  });
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.message||"Login failed");
+  await checkCustomerSession();
+  if(document.getElementById("customerGreeting").hidden){
+   throw new Error("Login succeeded but session could not be verified. Check HTTPS and cookie settings.");
+  }
+  closeAuth();
+ }catch(error){
+  setAuthMessage(error.message);
+ }finally{
+  button.disabled=false;
+ }
+});
+
+document.getElementById("logoutBtn").addEventListener("click",async()=>{
+ try{
+  const response=await fetch("/api/logout",{
+   method:"POST",
+   credentials:"same-origin"
+  });
+  if(!response.ok)throw new Error("Logout failed");
+  renderCustomer(null);
+ }catch(error){
+  alert(error.message);
+ }
+});
+
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape")closeAuth();
+});
+
+checkCustomerSession();
+updateCart();
+loadProducts();
+</script>
+
+</body>
+</html>
+
