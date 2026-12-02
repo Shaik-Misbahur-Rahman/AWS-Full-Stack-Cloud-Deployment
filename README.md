@@ -103,7 +103,6 @@ The following are potential future improvements and are **not represented as imp
 Cloud & DevOps Enthusiast
 
 - Portfolio: https://shaikmisbahur.in
-- Application: https://shop.shaikmisbahur.in
 
 ---
 Built as a hands-on AWS cloud deployment project.
