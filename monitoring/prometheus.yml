@@ -1,0 +1,22 @@
+
+# ShopSphere - Prometheus Configuration
+
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+
+  # Prometheus server metrics
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # Backend EC2 Node Exporter
+  - job_name: "shopsphere-backend"
+    static_configs:
+      - targets: ["BACKEND_NODE_EXPORTER_IP:9100"]
+
+  # Frontend EC2 Node Exporter
+  - job_name: "shopsphere-frontend"
+    static_configs:
+      - targets: ["FRONTEND_NODE_EXPORTER_IP:9100"]
