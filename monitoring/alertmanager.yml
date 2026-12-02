@@ -1,0 +1,14 @@
+
+# ShopSphere - Prometheus Alertmanager Configuration
+
+global:
+  resolve_timeout: 5m
+
+route:
+  receiver: default
+
+receivers:
+  - name: default
+
+# Note:
+# No email, Slack, or PagerDuty integration is configured.
